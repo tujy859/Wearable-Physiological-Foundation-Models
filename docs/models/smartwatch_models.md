@@ -22,6 +22,7 @@
   - [UniCardio](#unicardio)
   - [PPGFlowECG](#ppgflowecg)
   - [AnyPPG](#anyppg)
+  - [LingSante-Pulse](#lingsante-pulse)
   - [SigmaPPG](#sigmappg)
 - [3. 端侧轻量化、生物年龄与大一统评测基准](#3-端侧轻量化生物年龄与大一统评测基准)
   - [PPG-Distill](#ppg-distill)
@@ -435,6 +436,68 @@ AnyPPG 经冻结表征（Frozen Representation）与极简线性探针（Linear 
    - **慢性肾脏病 (Chronic Kidney Disease, CKD)**：敏锐捕捉到微血管重塑、硬化与水钠潴留对外周脉搏微形态的微弱时域调制；
    - **帕金森病 (Parkinson's Disease)**：识别由于中枢神经退行导致的自主神经功能紊乱（Autonomic Dysregulation）在末梢血管舒缩节律中的特异性反映；
    - 证明了智能手表光电脉搏波在日常慢病长程管理与神经退行性疾病早筛中的科研与应用价值。
+
+---
+
+### LingSante-Pulse
+
+蚂蚁集团 inclusionAI · Linxiao Yang 等 · arXiv 技术报告，2026 年 11 月 · [论文](https://arxiv.org/abs/2611.27206) · [推理代码](https://github.com/inclusionAI/LingSante-Pulse) · [编码器权重（MIT）](https://huggingface.co/inclusionAI/LingSante-Pulse-1.0)
+
+在病房或睡眠实验室里，心电、呼吸和脑电可能同步记录；到了手腕上，可用的往往只有一路光电脉搏波（PPG）。LingSante-Pulse 研究如何利用这些只有部分通道重叠的记录，使一个编码器在多导联监测和单传感器推理中都能复用。[AnyPPG](#anyppg) 用同步心电指导 PPG 预训练，Pulse 将配对监督扩展到多个信号域，并让配对两端共用骨干。蚂蚁百灵公布的预训练规模为超过 15 万小时生理时序。[论文第 3 节](https://arxiv.org/html/2611.27206v1#S3) · [官方技术介绍](https://developer.ant-ling.com/zh-CN/blogs/lingsante-pulse/)
+
+![LingSante-Pulse 预训练框架，同步通道各自经过共享编码器，接受跨通道对齐、随机特征预测和波形重建三类监督](../figures/lingsante-pulse/overview.png)
+
+图源：Yang 等，LingSante-Pulse 论文 Fig. 3（arXiv:2611.27206v1）。随机教师读取完整波形，学生只看到保留的片段；只有配对对齐这一项需要另一条同步信号。
+
+#### 输入与时间尺度
+
+| 输入问题 | 论文与公开权重的处理方式 |
+| :--- | :--- |
+| 采样率如何进入模型？ | 接口分别接收真实采样率和通道身份。原始波形先重采样到 128 Hz，再送入编码器。例如同样 30 秒的 25 Hz 与 256 Hz PPG，各自从 750 点和 7,680 点转换为 3,840 点。升采样后的时间网格相同，低频设备没有采到的形态细节仍然缺失。 |
+| 一个样本有多长？ | 常规监测波形预训练窗口为 30 秒，每 32 点形成一个 0.25 秒的 patch，共 120 个。诊断 ECG 最长 10 秒，涉及血氧的配对使用 60 秒。心率、血氧等低频数值使用单独的通道身份与物理尺度，以零阶保持对齐时间网格。 |
+| 多路信号怎样融合？ | 约 16.7M 参数的 12 层 Transformer 逐物理通道独立编码，所有通道共享权重。表示模态和导联的描述向量通过 FiLM 调节每层的注意力与前馈子层。每路可输出 256 维窗口向量，也可保留有序 patch 序列；窗口任务将可用通道按固定顺序拼接，再训练预测头。 |
+| 新设备可以直接用吗？ | 不同原始采样率的已知通道可按各自频率输入，同一多通道样本须覆盖相同的物理时段。1.0 版列有 57 个通道身份，包含通用 ECG 和多个具体导联。三轴加速度 ACC／IMU 不在名单内。 |
+
+这套骨干与 PatchTST 都沿单个通道的时间轴做注意力计算。Pulse 额外告诉模型「这个通道测量什么」，并在训练时利用同步通道建立联系。论文另有一个保留原采样率的迁移实验：NinaPro DB8 直接输入 2,000 Hz 肌电，32 点对应 16 毫秒，作者用未池化的 patch 序列预测连续手部轨迹。该设置与公开接口默认的 128 Hz 预处理有别。[论文附录 A、F](https://arxiv.org/html/2611.27206v1) · [通道清单](https://huggingface.co/inclusionAI/LingSante-Pulse-1.0/blob/main/channels.json) · [输入接口](https://github.com/inclusionAI/LingSante-Pulse) · [PatchTST](https://arxiv.org/abs/2211.14730)
+
+#### 同步监督与通道内信息
+
+预训练同时使用三类目标。同步对齐拉近同一时窗内两路信号的摘要表征；结构化随机特征预测（RFP）从**本通道**的完整波形生成目标；掩码重建则恢复被遮住的波形采样值。RFP 的教师在每次训练更新时更换随机权重，三个测量分支分别关注局部形态与事件位置、时频变化、自相关节律。学生表征先在一组样本上拟合线性映射，再到另一组样本上预测同一个教师的输出。推理时只保留共享编码器。[论文第 3 节，Fig. 3–4](https://arxiv.org/html/2611.27206v1#S3)
+
+训练时多看到一路信号，能给单路推理带来什么？作者做了一个以 ECG 为中间通道的实验：训练时分别提供 EEG–ECG、ECG–胸带呼吸配对，测试睡眠分期时只提供胸带呼吸。保持各组看到的波形相同，启用正确的 EEG–ECG 对齐后，从摘要词元（CLS）读出的 Macro-F1 从 0.3965 升至 0.4386，增加 4.21 个百分点。改用 patch 均值读出，增量为 0.56 个百分点，患者级 bootstrap 的 95% 区间为 −0.32 至 1.49。跨信号监督学到的信息，在不同读出方式下可见程度也不同。[论文表 6、附录表 E1](https://arxiv.org/html/2611.27206v1#S5)
+
+#### 腕戴、心电、脑电与肌电评测
+
+作者冻结编码器，在 38 个非睡眠任务配置上按任务训练读出层。下表的比较来自论文内部协议。每个数据集先对本组任务名次求平均，再给不同数据集相同权重；四个域的平均名次均位居所比较模型之首，合计 15 个单项第一。[论文第 4 节与附录 F](https://arxiv.org/html/2611.27206v1#S4)
+
+| 信号域 | 域内平均名次（越低越好） | 单项第一 | 一项代表性任务 |
+| :--- | ---: | ---: | :--- |
+| PPG | 2.32 | 9/22 | PPG-DaLiA，8 秒腕部 PPG 估算心率，MAE 为 5.68 bpm，AnyPPG 为 7.59 bpm |
+| ECG | 3.08 | 2/6 | PTB-XL 的 12 导联心律分类，Macro-F1 为 0.5890，ECGFounder-12L 为 0.5772 |
+| EEG | 3.00 | 2/7 | EEGMMIDB 的 64 通道运动想象分类，Macro-F1 为 0.5150，NormWear 为 0.5124 |
+| EMG | 1.33 | 2/3 | NinaPro DB8 连续手部轨迹，MAE 为 14.31，TinyMyo 为 14.55（数据集手套坐标单位） |
+
+腕戴心率的消融结果有助于解释第一行：保留相同骨干、去掉跨通道对齐，MAE 从 5.68 升至 7.26 bpm；仅去掉 RFP，MAE 为 5.58 bpm。运动中仅从 PPG 恢复心率，受益较明确的是同步配对训练。单项选型还需看任务：在 NinaPro DB5 的 53 类手势识别上，Pulse 的 patch 均值读出 Macro-F1 为 0.0840，NeuroRVQ-EMG 为 0.2662。[论文表 5 与附录 F.2.4](https://arxiv.org/html/2611.27206v1)
+
+#### 池化后还能读出什么
+
+![合成波形实验的误差热图，对照 patch 均值与 CLS 两种读出对事件位置、频谱和搏间期等属性的恢复](../figures/lingsante-pulse/temporal-structure.png)
+
+图源：Yang 等，LingSante-Pulse 论文 Fig. 8（arXiv:2611.27206v1）。每列是一种合成信号属性，数值为归一化均方误差，越低越好。上、下两幅分别使用 patch 均值和 CLS 读出。
+
+在一组合成脉搏波实验中，作者固定使用冻结的 patch 平均向量，改变对比学习使用的训练视图。用裁剪片段替换一个完整视图后，平均搏间期的归一化均方误差从 0.187 降至 0.059；瞬态事件在原窗口中所处位置的误差却从 0.322 升至 0.949。短片段足以观察相邻脉搏的重复，却可能缺少定位事件所需的时间参照。这个对照说明，即使采用相同的池化方式，训练目标和裁剪方式仍会改变下游能读出的时间信息。[论文 Fig. 8–9](https://arxiv.org/html/2611.27206v1#S5)
+
+#### 从整夜睡眠到疾病风险
+
+在 HMC 睡眠分期中，EEG、EOG、下颏 EMG 和 ECG 的逐窗表征经线性头得到 Macro-F1 0.7784；将相同特征交给读取整夜序列的双向 LSTM，结果为 0.7859。这里的整夜上下文来自下游时序模型。Apnea-ECG 则用单导联 ECG 的 10 秒窗口表征做逐分钟呼吸暂停筛查，AUROC 为 0.9183。[论文第 4.3 节](https://arxiv.org/html/2611.27206v1#S4)
+
+2026 年 11 月 23 日，蚂蚁阿福在广州医疗健康生态大会上集中介绍了 LingSante 家族五项成员。Pulse 对应生理信号与健康风险预测；air-VL、flash、Live 和 MedGuard 分别用于医学多模态理解、复杂医学推理、实时音视频交互和医疗安全防护。集团通稿说明权重分阶段开放，首批为 air-VL 和 flash。[蚂蚁集团大会通稿](https://www.antgroup.com/en/news-media/press-releases/1795402800000) · [大会报道](https://www.infoq.cn/article/V7VOeFvEPLrHAN2EFmUa)
+
+![广州阿福医疗健康生态大会现场，大屏在预测模型一栏列出 LingSante Pulse 和预测预警](../figures/lingsante-pulse/afu-launch.jpg)
+
+图源：[InfoQ 大会报道](https://www.infoq.cn/article/V7VOeFvEPLrHAN2EFmUa)。大屏将 Air 和 Flash 并列于大语言模型一栏，Pulse 单列于「预测模型」一栏。
+
+百灵的技术博客还报告了一项长期风险研究：将整夜九路睡眠信号与年龄、性别结合，六年 IPCW AUROC 为 0.745；150 项疾病表型的 IPCW AUROC 和 Harrell’s C-index 同时超过 0.75。这里的六年是结局随访跨度。该结果出自官方技术博客，公开的 Pulse 1.0 权重输出波形表征，各疾病的风险预测头未随权重提供。[官方风险评估](https://developer.ant-ling.com/zh-CN/blogs/lingsante-pulse/) · [模型卡](https://huggingface.co/inclusionAI/LingSante-Pulse-1.0)
 
 ---
 
@@ -882,6 +945,7 @@ Google Research / Beth Israel Deaconess Medical Center / Harvard Medical School 
 | [**UniCardio**](#unicardio) | 清华大学 / 安贞医院 | Nat Mach Intell 2025/2026 | 统一心血管多模态扩散基础模型 · [论文](https://doi.org/10.1038/s42256-025-01147-y) · [代码](https://github.com/chen-zehua/UniCardio) |
 | [**PPGFlowECG**](#ppgflowecg) | 北京大学健康医疗大数据国家研究院 | arXiv 2025-2026 | 潜空间整流流 PPG 转 ECG 跨模态生成 · [论文](https://arxiv.org/abs/2502.14856) · [代码](https://github.com/PKUDigitalHealth/PPGFlowECG) |
 | [**AnyPPG**](#anyppg) | 北京大学健康医疗大数据国家研究院 | ACM SIGKDD 2026 | 心电引导预训练的光电多器官基座大模型 · [论文](https://arxiv.org/abs/2511.01747) · [代码](https://github.com/Ngk03/AnyPPG) |
+| [**LingSante-Pulse**](#lingsante-pulse) | 蚂蚁集团 inclusionAI | arXiv 2026 | 同步信号对齐与通道条件化波形编码 · [论文](https://arxiv.org/abs/2611.27206) · [代码](https://github.com/inclusionAI/LingSante-Pulse) · [权重](https://huggingface.co/inclusionAI/LingSante-Pulse-1.0) |
 | [**SigmaPPG**](#sigmappg) | 米兰理工大学 / 浙江大学 / Emory | ICML 2026 | 统计先验引导强化学习对抗掩码与向量量化 PPG 基座 · [论文](https://arxiv.org/abs/2601.21031) · [代码](https://github.com/ZonghengGuo/SigmaPPG) · [权重](https://huggingface.co/zonhengu/sigmappg) |
 | [**PPG-Distill**](#ppg-distill) | Emory University | 2025 | 脉搏波基础模型多层次端侧知识蒸馏 · [代码](https://github.com/LingFengGold/PPG-Distill) |
 | [**PpgAge**](#ppgage) | Apple Health | Nat Commun 2025 | 21.3 万人腕部脉搏波血管生物年龄研究 · [论文](https://doi.org/10.1038/s41467-025-64275-4) |

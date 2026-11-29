@@ -283,6 +283,23 @@
   doc: docs/models/smartwatch_models.md#anyppg
   type: model
   added: '2026-10-22'
+- id: lingsante-pulse
+  name: LingSante-Pulse
+  org: 蚂蚁集团 inclusionAI
+  venue: arXiv 2026
+  date: 2026-11
+  modality: PPG、ECG、EEG、EMG、EOG 与呼吸等生理信号，波形统一至 128 Hz
+  modality_short: 单或多通道生理波形（128 Hz）
+  method: 逐通道共享 Transformer，同步通道对齐、结构化随机特征预测与掩码波形重建
+  params: 16.7M（编码器）
+  data: 超过 15 万小时多场景生理时序（官方技术博客）
+  paper: https://arxiv.org/abs/2611.27206
+  code: https://github.com/inclusionAI/LingSante-Pulse
+  weights: https://huggingface.co/inclusionAI/LingSante-Pulse-1.0
+  access: open
+  doc: docs/models/smartwatch_models.md#lingsante-pulse
+  type: model
+  added: '2026-11-30'
 - id: sigmappg
   name: SigmaPPG
   org: 米兰理工大学 / 浙江大学 / Emory Univ.

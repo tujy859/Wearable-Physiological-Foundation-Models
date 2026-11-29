@@ -125,6 +125,8 @@ U-Sleep（*U-Sleep: resilient high-frequency sleep staging*）是公开的端到
 
 ### 相关研究
 
+[LingSante-Pulse](smartwatch_models.md#lingsante-pulse) 使用同一冻结编码器分别处理 HMC 的脑电、眼电、下颏肌电和心电。逐窗拼接特征做睡眠分期时 Macro-F1 为 0.7784，读取整夜特征序列后为 0.7859。[论文第 4.3 节](https://arxiv.org/html/2611.27206v1#S4)
+
 [PFTSleep](https://github.com/benmfox/PFTSleep) 是全夜睡眠表征方向的延伸阅读。比较跨队列结果时，需区分直接外部测试与使用外部队列训练预测头后的结果。
 
 ## 3. 经典公开睡眠数据集与评测基准

@@ -29,6 +29,8 @@
 
 `docs/figures/cuffless-bp-review/` 存放腕戴专题[无袖带血压估计](docs/models/smartwatch_models.md#无袖带血压估计)使用的论文原图。该目录按综述条目 ID 归档，图源和许可随专题维护，`assets/` 用于全仓通用图片。
 
+`docs/figures/lingsante-pulse/` 存放腕戴专题 [LingSante-Pulse](docs/models/smartwatch_models.md#lingsante-pulse) 引用的论文架构图、受控实验图与阿福大会现场照片。图注随模型条目维护，分别标明论文版本和照片出处；`assets/` 保留给跨专题通用素材。
+
 当前不设 `docs/surveys/` 与 `docs/principles/`。日期命名的检索更新记录属于本地维护过程；项目原则由已有规范文件承载。目录名称本身不构成新增理由。
 
 网页构建使用独立的 `_site/`，便于仅发布网页所需文件，避免把工作目录和内部记录带入站点；研究内容仍保存在 `data/`、`docs/` 和 `blogs/`。`.github/workflows/` 是 GitHub 识别的自动化配置位置，不能由 `scripts/` 替代。两者的入口与维护步骤见下文“网页浏览与发布”。
