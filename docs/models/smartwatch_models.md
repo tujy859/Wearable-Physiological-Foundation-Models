@@ -4,6 +4,8 @@
 
 腕戴设备（智能手表、智能手环）已成为普及度最高的消费级生理监测终端。本专题深入解构针对光电容积脉搏波（PPG）、三轴加速度计（ACC/IMU）及微弱体表心电（ECG）研发的专用时序基础模型，梳理其对抗运动伪影、多速率对齐、跨模态生成以及端侧轻量化部署的底层技术演进。
 
+部分跨信号域的通用生理编码器也收录在本专题，例如同时覆盖 PPG、ECG、EEG 与 EMG 的 [LingSante-Pulse](#lingsante-pulse)。这类小节重点分析腕戴可用的输入条件和 PPG、ECG 评测，其他信号域的结果只作简述，睡眠等相关专题以摘要链接回主小节。
+
 ## 目录
 
 - [PPG 深度学习范围综述](#ppg-深度学习范围综述)
@@ -443,7 +445,9 @@ AnyPPG 经冻结表征（Frozen Representation）与极简线性探针（Linear 
 
 蚂蚁集团 inclusionAI · Linxiao Yang 等 · arXiv 技术报告，2026 年 11 月 · [论文](https://arxiv.org/abs/2611.27206) · [推理代码](https://github.com/inclusionAI/LingSante-Pulse) · [编码器权重（MIT）](https://huggingface.co/inclusionAI/LingSante-Pulse-1.0)
 
-在病房或睡眠实验室里，心电、呼吸和脑电可能同步记录；到了手腕上，可用的往往只有一路光电脉搏波（PPG）。LingSante-Pulse 研究如何利用这些只有部分通道重叠的记录，使一个编码器在多导联监测和单传感器推理中都能复用。[AnyPPG](#anyppg) 用同步心电指导 PPG 预训练，Pulse 将配对监督扩展到多个信号域，并让配对两端共用骨干。蚂蚁百灵公布的预训练规模为超过 15 万小时生理时序。[论文第 3 节](https://arxiv.org/html/2611.27206v1#S3) · [官方技术介绍](https://developer.ant-ling.com/zh-CN/blogs/lingsante-pulse/)
+在病房或睡眠实验室里，心电、呼吸和脑电可能同步记录；到了手腕上，可用的往往只有一路光电脉搏波（PPG）。LingSante-Pulse 研究如何利用这些只有部分通道重叠的记录，使一个编码器在多导联监测和单传感器推理中都能复用。[AnyPPG](#anyppg) 用同步心电指导 PPG 预训练，Pulse 将配对监督扩展到多个信号域，并让配对两端共用骨干。它在蚂蚁阿福的 LingSante 医疗模型家族中承担生理信号与风险预测，发布背景见文末。[论文第 3 节](https://arxiv.org/html/2611.27206v1#S3) · [官方技术介绍](https://developer.ant-ling.com/zh-CN/blogs/lingsante-pulse/)
+
+预训练规模「超过 15 万小时多场景生理时序」来自蚂蚁百灵的技术博客。论文正文和附录 A 只说明各消融版本共用同一「pretraining data mixture」，没有列出来源数据集、各信号域时长或腕部 PPG 的占比；模型卡同样未列训练数据。[论文附录 A](https://arxiv.org/html/2611.27206v1) · [模型卡](https://huggingface.co/inclusionAI/LingSante-Pulse-1.0)
 
 ![LingSante-Pulse 预训练框架，同步通道各自经过共享编码器，接受跨通道对齐、随机特征预测和波形重建三类监督](../figures/lingsante-pulse/overview.png)
 
@@ -462,13 +466,13 @@ AnyPPG 经冻结表征（Frozen Representation）与极简线性探针（Linear 
 
 #### 同步监督与通道内信息
 
-预训练同时使用三类目标。同步对齐拉近同一时窗内两路信号的摘要表征；结构化随机特征预测（RFP）从**本通道**的完整波形生成目标；掩码重建则恢复被遮住的波形采样值。RFP 的教师在每次训练更新时更换随机权重，三个测量分支分别关注局部形态与事件位置、时频变化、自相关节律。学生表征先在一组样本上拟合线性映射，再到另一组样本上预测同一个教师的输出。推理时只保留共享编码器。[论文第 3 节，Fig. 3–4](https://arxiv.org/html/2611.27206v1#S3)
+预训练同时使用三类目标，只有其中一类需要同步配对。同步对齐拉近同一时窗内两路信号的摘要表征；结构化随机特征预测（RFP）从**本通道**的完整波形生成目标；掩码重建则恢复被遮住的波形采样值。RFP 的教师在每次训练更新时更换随机权重，三个测量分支分别关注局部形态与事件位置、时频变化、自相关节律。学生表征先在一组样本上拟合线性映射，再到另一组样本上预测同一个教师的输出。推理时只保留共享编码器。[论文第 3 节，Fig. 3–4](https://arxiv.org/html/2611.27206v1#S3)
 
 训练时多看到一路信号，能给单路推理带来什么？作者做了一个以 ECG 为中间通道的实验：训练时分别提供 EEG–ECG、ECG–胸带呼吸配对，测试睡眠分期时只提供胸带呼吸。保持各组看到的波形相同，启用正确的 EEG–ECG 对齐后，从摘要词元（CLS）读出的 Macro-F1 从 0.3965 升至 0.4386，增加 4.21 个百分点。改用 patch 均值读出，增量为 0.56 个百分点，患者级 bootstrap 的 95% 区间为 −0.32 至 1.49。跨信号监督学到的信息，在不同读出方式下可见程度也不同。[论文表 6、附录表 E1](https://arxiv.org/html/2611.27206v1#S5)
 
 #### 腕戴、心电、脑电与肌电评测
 
-作者冻结编码器，在 38 个非睡眠任务配置上按任务训练读出层。下表的比较来自论文内部协议。每个数据集先对本组任务名次求平均，再给不同数据集相同权重；四个域的平均名次均位居所比较模型之首，合计 15 个单项第一。[论文第 4 节与附录 F](https://arxiv.org/html/2611.27206v1#S4)
+四个信号域的平均名次都排在所比较模型之首，单项第一则是 38 项中的 15 项。作者冻结编码器，在 38 个非睡眠任务配置上按任务训练读出层，比较来自论文内部协议：每个数据集先对本组任务名次求平均，再给不同数据集相同权重。[论文第 4 节与附录 F](https://arxiv.org/html/2611.27206v1#S4)
 
 | 信号域 | 域内平均名次（越低越好） | 单项第一 | 一项代表性任务 |
 | :--- | ---: | ---: | :--- |
@@ -477,27 +481,31 @@ AnyPPG 经冻结表征（Frozen Representation）与极简线性探针（Linear 
 | EEG | 3.00 | 2/7 | EEGMMIDB 的 64 通道运动想象分类，Macro-F1 为 0.5150，NormWear 为 0.5124 |
 | EMG | 1.33 | 2/3 | NinaPro DB8 连续手部轨迹，MAE 为 14.31，TinyMyo 为 14.55（数据集手套坐标单位） |
 
+表中数字均为冻结编码器加线性探针的结果。以 PPG-DaLiA 为例，输入是 8 秒腕部 BVP 窗口，各基线保留各自的原生采样率与通道映射；端到端训练的专用心率算法属于另一种设置，不宜与这一列直接比较。[论文附录 F.1–F.2.1](https://arxiv.org/html/2611.27206v1)
+
 腕戴心率的消融结果有助于解释第一行：保留相同骨干、去掉跨通道对齐，MAE 从 5.68 升至 7.26 bpm；仅去掉 RFP，MAE 为 5.58 bpm。运动中仅从 PPG 恢复心率，受益较明确的是同步配对训练。单项选型还需看任务：在 NinaPro DB5 的 53 类手势识别上，Pulse 的 patch 均值读出 Macro-F1 为 0.0840，NeuroRVQ-EMG 为 0.2662。[论文表 5 与附录 F.2.4](https://arxiv.org/html/2611.27206v1)
 
-#### 池化后还能读出什么
+#### 训练视图决定能读出什么
 
-![合成波形实验的误差热图，对照 patch 均值与 CLS 两种读出对事件位置、频谱和搏间期等属性的恢复](../figures/lingsante-pulse/temporal-structure.png)
+![合成波形实验的误差热图，每行一种训练配置，每列一种信号属性，左右两图分别用 patch 均值和 CLS 读出](../figures/lingsante-pulse/temporal-structure.png)
 
-图源：Yang 等，LingSante-Pulse 论文 Fig. 8（arXiv:2611.27206v1）。每列是一种合成信号属性，数值为归一化均方误差，越低越好。左图使用 patch 均值，右图使用 CLS 读出。
+图源：Yang 等，LingSante-Pulse 论文 Fig. 8（arXiv:2611.27206v1）。每行是一种预训练配置：前四行对比两个完整视图（full/full）与完整视图加裁剪片段（full/crop），其后为正则化、固定目标蒸馏、RFP、重建及其组合；每列是一种合成信号属性。数值为三次训练的归一化均方误差（NMSE）均值，越低越好。左图固定用 patch 均值读出，右图固定用 CLS 读出。
 
-在一组合成脉搏波实验中，作者固定使用冻结的 patch 平均向量，改变对比学习使用的训练视图。用裁剪片段替换一个完整视图后，平均搏间期的归一化均方误差从 0.187 降至 0.059；瞬态事件在原窗口中所处位置的误差却从 0.322 升至 0.949。短片段足以观察相邻脉搏的重复，却可能缺少定位事件所需的时间参照。这个对照说明，即使采用相同的池化方式，训练目标和裁剪方式仍会改变下游能读出的时间信息。[论文 Fig. 8–9](https://arxiv.org/html/2611.27206v1#S5)
+裁剪视图保留节律，完整视图保留事件位置。在左图的 InfoNCE 两行中，用裁剪片段替换一个完整视图后，平均搏间期的 NMSE 从 0.187 降至 0.059；瞬态事件中心的误差却从 0.322 升至 0.949。短片段足以观察相邻脉搏的重复，但缺少定位事件所需的时间参照。读出方式相同、只改训练视图，下游能恢复的时间信息就会变化；作者报告在 InfoNCE 与 LeJEPA 的各配置中，没有一种视图构造能稳定保留全部六项属性。[论文第 5.2 节，Fig. 8–9](https://arxiv.org/html/2611.27206v1#S5)
 
 #### 从整夜睡眠到疾病风险
 
-在 HMC 睡眠分期中，EEG、EOG、下颏 EMG 和 ECG 的逐窗表征经线性头得到 Macro-F1 0.7784；将相同特征交给读取整夜序列的双向 LSTM，结果为 0.7859。这里的整夜上下文来自下游时序模型。Apnea-ECG 则用单导联 ECG 的 10 秒窗口表征做逐分钟呼吸暂停筛查，AUROC 为 0.9183。[论文第 4.3 节](https://arxiv.org/html/2611.27206v1#S4)
+整夜上下文主要由下游时序模型提供。在 HMC 睡眠分期中，EEG、EOG、下颏 EMG 和 ECG 的逐窗表征经线性头得到 Macro-F1 0.7784；将相同特征交给读取整夜序列的双向 LSTM，结果为 0.7859。Apnea-ECG 则用单导联 ECG 的 10 秒窗口表征做逐分钟呼吸暂停筛查，AUROC 为 0.9183。[论文第 4.3 节](https://arxiv.org/html/2611.27206v1#S4)
+
+百灵的技术博客还报告了一项长期风险研究：将整夜九路睡眠信号与年龄、性别结合，六年 IPCW AUROC 为 0.745，移除年龄和性别后为 0.741；150 项疾病表型的 IPCW AUROC 和 Harrell’s C-index 同时超过 0.75。这里的六年是结局随访跨度。该结果出自官方技术博客，公开的 Pulse 1.0 权重输出波形表征，各疾病的风险预测头未随权重提供。[官方风险评估](https://developer.ant-ling.com/zh-CN/blogs/lingsante-pulse/) · [模型卡](https://huggingface.co/inclusionAI/LingSante-Pulse-1.0)
+
+#### 在阿福产品线中的位置
 
 2026 年 11 月 23 日，蚂蚁阿福在广州医疗健康生态大会上集中介绍了 LingSante 家族五项成员。Pulse 对应生理信号与健康风险预测；air-VL、flash、Live 和 MedGuard 分别用于医学多模态理解、复杂医学推理、实时音视频交互和医疗安全防护。集团通稿说明权重分阶段开放，首批为 air-VL 和 flash。[蚂蚁集团大会通稿](https://www.antgroup.com/en/news-media/press-releases/1795402800000) · [大会报道](https://www.infoq.cn/article/V7VOeFvEPLrHAN2EFmUa)
 
 ![广州阿福医疗健康生态大会现场，大屏在预测模型一栏列出 LingSante Pulse 和预测预警](../figures/lingsante-pulse/afu-launch.jpg)
 
 图源：[InfoQ 大会报道](https://www.infoq.cn/article/V7VOeFvEPLrHAN2EFmUa)。大屏将 Air 和 Flash 并列于大语言模型一栏，Pulse 单列于「预测模型」一栏。
-
-百灵的技术博客还报告了一项长期风险研究：将整夜九路睡眠信号与年龄、性别结合，六年 IPCW AUROC 为 0.745；150 项疾病表型的 IPCW AUROC 和 Harrell’s C-index 同时超过 0.75。这里的六年是结局随访跨度。该结果出自官方技术博客，公开的 Pulse 1.0 权重输出波形表征，各疾病的风险预测头未随权重提供。[官方风险评估](https://developer.ant-ling.com/zh-CN/blogs/lingsante-pulse/) · [模型卡](https://huggingface.co/inclusionAI/LingSante-Pulse-1.0)
 
 ---
 
