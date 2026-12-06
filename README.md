@@ -87,6 +87,10 @@
   串联 MC-MED 配对数据、PPGFlowECG 波形生成、AnyPPG 表征学习，以及 GEM 与 ECG-R1 的健康推理方法。
 - [让大语言模型理解和赋能生理时序波形](blogs/让大语言模型理解和赋能生理时序波形.md)  
   以 CBPM-LLaMA、Time-LLM、GEM、PPG-LM、SensorLM 与 TimeBraid 为例，比较时序预测、信号与文本对齐、健康问答的实现方法。
+- [从临床问诊到个人健康助手：Google 的健康 AI 研究脉络](blogs/google-health-ai-landscape.md)<br>
+  用全景图定位临床与个人健康 AI，比较 AMIE、PH-LLM、PHIA 和 PHA 解决的问题，并讨论个人端和医生端如何连接。
+- [可穿戴生理时序基础模型的时间尺度与训练方法](blogs/wearable-foundation-model-time-scales.md)<br>
+  比较波形、分钟特征和长期指标，说明模型怎样选择输入窗口、聚合个人历史并预测后续变化。
 
 ---
 

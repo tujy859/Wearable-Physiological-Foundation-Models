@@ -45,6 +45,7 @@ Thumbs.db
 /data/staging/
 .licenses/
 blog_drafts/
+*.pptx
 
 # Internal Strategy & Discussion Documents (Local only)
 internal_strategy/
