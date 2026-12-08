@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 438" width="1600" height="876" role="img" aria-labelledby="title desc">
+  <title id="title">同样睡了 47 小时，哪一周连续三晚睡得少？</title>
+  <desc id="desc">甲周一至周三睡五小时，其余八小时。乙周一、周三、周五睡五小时，其余八小时。两人周总量和均值相同。</desc>
+  <style>
+    text { font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; font-size:19px; fill:#233a43; font-variant-numeric:tabular-nums }
+    .title { font-size:26px; font-weight:700 }
+    .note { font-size:16px; fill:#516673 }
+    .data { font-size:20px; font-weight:650 }
+    .light { fill:#fff; font-weight:600 }
+    .accent { fill:#16695f; font-weight:650 }
+  </style>
+  <rect width="800" height="438" rx="12" fill="#f7faf9"/>
+  <text class="title" x="32" y="48">同样睡了 47 小时，哪一周连续三晚睡得少？</text>
+  <text class="note" x="32" y="82">示例数据　·　每格代表一晚，数字为睡眠小时数</text>
+  <text x="140" y="134" text-anchor="middle" class="note">周一</text>
+  <text x="233" y="134" text-anchor="middle" class="note">周二</text>
+  <text x="326" y="134" text-anchor="middle" class="note">周三</text>
+  <text x="419" y="134" text-anchor="middle" class="note">周四</text>
+  <text x="512" y="134" text-anchor="middle" class="note">周五</text>
+  <text x="605" y="134" text-anchor="middle" class="note">周六</text>
+  <text x="698" y="134" text-anchor="middle" class="note">周日</text>
+  <g transform="translate(0 154)">
+    <text x="36" y="46" class="data">甲</text>
+    <rect x="100" width="80" height="74" rx="8" fill="#17675e"/><text x="140" y="46" text-anchor="middle" class="light" style="font-size:24px">5</text>
+    <rect x="193" width="80" height="74" rx="8" fill="#17675e"/><text x="233" y="46" text-anchor="middle" class="light" style="font-size:24px">5</text>
+    <rect x="286" width="80" height="74" rx="8" fill="#17675e"/><text x="326" y="46" text-anchor="middle" class="light" style="font-size:24px">5</text>
+    <rect x="379" width="80" height="74" rx="8" fill="#dbe7eb"/><text x="419" y="46" text-anchor="middle" class="data" style="font-size:24px">8</text>
+    <rect x="472" width="80" height="74" rx="8" fill="#dbe7eb"/><text x="512" y="46" text-anchor="middle" class="data" style="font-size:24px">8</text>
+    <rect x="565" width="80" height="74" rx="8" fill="#dbe7eb"/><text x="605" y="46" text-anchor="middle" class="data" style="font-size:24px">8</text>
+    <rect x="658" width="80" height="74" rx="8" fill="#dbe7eb"/><text x="698" y="46" text-anchor="middle" class="data" style="font-size:24px">8</text>
+  </g>
+  <g transform="translate(0 249)">
+    <text x="36" y="46" class="data">乙</text>
+    <rect x="100" width="80" height="74" rx="8" fill="#17675e"/><text x="140" y="46" text-anchor="middle" class="light" style="font-size:24px">5</text>
+    <rect x="193" width="80" height="74" rx="8" fill="#dbe7eb"/><text x="233" y="46" text-anchor="middle" class="data" style="font-size:24px">8</text>
+    <rect x="286" width="80" height="74" rx="8" fill="#17675e"/><text x="326" y="46" text-anchor="middle" class="light" style="font-size:24px">5</text>
+    <rect x="379" width="80" height="74" rx="8" fill="#dbe7eb"/><text x="419" y="46" text-anchor="middle" class="data" style="font-size:24px">8</text>
+    <rect x="472" width="80" height="74" rx="8" fill="#17675e"/><text x="512" y="46" text-anchor="middle" class="light" style="font-size:24px">5</text>
+    <rect x="565" width="80" height="74" rx="8" fill="#dbe7eb"/><text x="605" y="46" text-anchor="middle" class="data" style="font-size:24px">8</text>
+    <rect x="658" width="80" height="74" rx="8" fill="#dbe7eb"/><text x="698" y="46" text-anchor="middle" class="data" style="font-size:24px">8</text>
+  </g>
+  <path d="M32 356H768" stroke="#cfddda"/>
+  <text x="32" y="399">两人平均每晚都睡了约 6 小时 43 分钟。</text>
+  <text x="432" y="399" class="accent">最长连续短睡　甲 3 晚　乙 1 晚</text>
+</svg>

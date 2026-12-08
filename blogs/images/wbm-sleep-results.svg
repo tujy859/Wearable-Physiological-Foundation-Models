@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 518" width="1600" height="1036" role="img" aria-labelledby="title desc">
+  <title id="title">同一周的睡眠，行为指标和波形各能解释多少？</title>
+  <desc id="desc">WBM、PPG、二者拼接在睡眠总时长的决定系数分别为 0.590、0.110 和 0.601，在深睡时长上为 0.266、0.327 和 0.383。</desc>
+  <style>
+    text { font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; font-size:19px; fill:#233a43; font-variant-numeric:tabular-nums }
+    .title { font-size:26px; font-weight:700 }
+    .note { font-size:16px; fill:#516673 }
+    .data { font-size:20px; font-weight:650 }
+    .light { fill:#fff; font-weight:600 }
+    .accent { fill:#16695f; font-weight:650 }
+  </style>
+  <rect width="800" height="518" rx="12" fill="#f7faf9"/>
+  <text class="title" x="32" y="48">同一周的睡眠，行为指标和波形各能解释多少？</text>
+  <text class="note" x="32" y="82">每周平均时长回归　·　决定系数 R²　·　两项使用相同刻度</text>
+  <g transform="translate(0 127)">
+    <text class="data" x="32">睡眠总时长</text>
+    <g transform="translate(0 19)">
+      <text x="32" y="22">WBM</text>
+      <rect x="186" width="500" height="30" rx="3" fill="#e5ecee"/>
+      <rect x="186" width="453.85" height="30" rx="3" fill="#447b96"/>
+      <text x="764" y="22" text-anchor="end" class="data">0.590</text>
+    </g>
+    <g transform="translate(0 62)">
+      <text x="32" y="22">PPG</text>
+      <rect x="186" width="500" height="30" rx="3" fill="#e5ecee"/>
+      <rect x="186" width="84.62" height="30" rx="3" fill="#8a6687"/>
+      <text x="764" y="22" text-anchor="end" class="data">0.110</text>
+    </g>
+    <g transform="translate(0 105)">
+      <text x="32" y="22">WBM + PPG</text>
+      <rect x="186" width="500" height="30" rx="3" fill="#e5ecee"/>
+      <rect x="186" width="462.31" height="30" rx="3" fill="#17675e"/>
+      <text x="764" y="22" text-anchor="end" class="data">0.601</text>
+    </g>
+  </g>
+  <g transform="translate(0 314)">
+    <text class="data" x="32">深睡时长</text>
+    <g transform="translate(0 19)">
+      <text x="32" y="22">WBM</text>
+      <rect x="186" width="500" height="30" rx="3" fill="#e5ecee"/>
+      <rect x="186" width="204.62" height="30" rx="3" fill="#447b96"/>
+      <text x="764" y="22" text-anchor="end" class="data">0.266</text>
+    </g>
+    <g transform="translate(0 62)">
+      <text x="32" y="22">PPG</text>
+      <rect x="186" width="500" height="30" rx="3" fill="#e5ecee"/>
+      <rect x="186" width="251.54" height="30" rx="3" fill="#8a6687"/>
+      <text x="764" y="22" text-anchor="end" class="data">0.327</text>
+    </g>
+    <g transform="translate(0 105)">
+      <text x="32" y="22">WBM + PPG</text>
+      <rect x="186" width="500" height="30" rx="3" fill="#e5ecee"/>
+      <rect x="186" width="294.62" height="30" rx="3" fill="#17675e"/>
+      <text x="764" y="22" text-anchor="end" class="data">0.383</text>
+    </g>
+  </g>
+  <text x="32" y="489" class="note">横条从 0 到 0.65　·　标签来自 Apple Watch 的睡眠估计</text>
+</svg>
