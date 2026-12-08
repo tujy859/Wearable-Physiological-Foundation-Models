@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 453" width="1600" height="906" role="img" aria-labelledby="title desc">
+  <title id="title">教练更常选哪份计划？</title>
+  <desc id="desc">在各组配对评价中选择结合轨迹模拟方案的比例依次为 72%、80%、60%、74% 和 71.1%。</desc>
+  <style>
+    text { font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; font-size:19px; fill:#233a43; font-variant-numeric:tabular-nums }
+    .title { font-size:26px; font-weight:700 }
+    .note { font-size:16px; fill:#516673 }
+    .data { font-size:20px; font-weight:650 }
+    .light { fill:#fff; font-weight:600 }
+    .accent { fill:#16695f; font-weight:650 }
+  </style>
+  <rect width="800" height="453" rx="12" fill="#f7faf9"/>
+  <text class="title" x="32" y="48">教练更常选哪份计划？</text>
+  <text x="32" y="82" class="note">按 WEAR-ME 研究分组，横条表示教练选择结合轨迹模拟的计划的比例</text>
+  <path d="M215 137v251" stroke="#d6e2e3" stroke-dasharray="0"/><text class="note" text-anchor="middle" x="215" y="124">0%</text>
+  <path d="M415 137v251" stroke="#869eaa" stroke-dasharray="5 5"/><text class="note" text-anchor="middle" x="415" y="124">50%</text>
+  <path d="M615 137v251" stroke="#d6e2e3" stroke-dasharray="0"/><text class="note" text-anchor="middle" x="615" y="124">100%</text>
+  <g transform="translate(0 148)">
+    <text x="32" y="22">P1　基线状态良好</text>
+    <rect x="215" width="288.00" height="30" rx="3" fill="#257a70"/>
+    <text class="data" x="632" y="22">72%</text>
+    <text class="note" x="705" y="21">36/50</text>
+  </g>
+  <g transform="translate(0 200)">
+    <text x="32" y="22">P2　多项风险并存</text>
+    <rect x="215" width="320.00" height="30" rx="3" fill="#257a70"/>
+    <text class="data" x="632" y="22">80%</text>
+    <text class="note" x="705" y="21">40/50</text>
+  </g>
+  <g transform="translate(0 252)">
+    <text x="32" y="22">P3　恢复受限</text>
+    <rect x="215" width="240.00" height="30" rx="3" fill="#257a70"/>
+    <text class="data" x="632" y="22">60%</text>
+    <text class="note" x="705" y="21">30/50</text>
+  </g>
+  <g transform="translate(0 304)">
+    <text x="32" y="22">P4　活动受限</text>
+    <rect x="215" width="296.00" height="30" rx="3" fill="#257a70"/>
+    <text class="data" x="632" y="22">74%</text>
+    <text class="note" x="705" y="21">37/50</text>
+  </g>
+  <g transform="translate(0 356)">
+    <text x="32" y="22">P5　维持均衡</text>
+    <rect x="215" width="284.44" height="30" rx="3" fill="#257a70"/>
+    <text class="data" x="632" y="22">71.1%</text>
+    <text class="note" x="705" y="21">32/45</text>
+  </g>
+  <text x="32" y="425" class="note">合计 175 / 245 次（71.4%）　·　每名参与者的两份计划都由 5 名教练分别比较</text>
+</svg>

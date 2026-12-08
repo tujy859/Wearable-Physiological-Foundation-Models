@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 436" width="1600" height="872" role="img" aria-labelledby="title desc">
+  <title id="title">三种输入下，医生给出的摘要评分</title>
+  <desc id="desc">每种条件各 620 次评分。仅日常指标和人口学资料组 223 次满分，加实测指标组 347 次，加模型预测组 403 次。</desc>
+  <style>
+    text { font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; font-size:19px; fill:#233a43; font-variant-numeric:tabular-nums }
+    .title { font-size:26px; font-weight:700 }
+    .note { font-size:16px; fill:#516673 }
+    .data { font-size:20px; font-weight:650 }
+    .light { fill:#fff; font-weight:600 }
+    .accent { fill:#16695f; font-weight:650 }
+  </style>
+  <rect width="800" height="436" rx="12" fill="#f7faf9"/>
+  <text class="title" x="32" y="48">三种输入下，医生给出的摘要评分</text>
+  <text class="note" x="32" y="82">每组 31 人 × 4 名医生 × 5 个维度，共 620 次评分</text>
+  <rect x="32" y="108" width="20" height="20" rx="3" fill="#17675e"/><text x="60" y="125">5 分</text>
+  <rect x="182" y="108" width="20" height="20" rx="3" fill="#93c9bf"/><text x="210" y="125">4 分</text>
+  <rect x="332" y="108" width="20" height="20" rx="3" fill="#d7e0e7"/><text x="360" y="125">3 分及以下</text>
+  <g transform="translate(0 166)">
+    <text x="32" y="0">人口学资料和日常指标</text>
+    <rect x="32.00" y="13" width="264.72" height="42" fill="#17675e"/><text x="164.36" y="41" text-anchor="middle" class="light">223</text>
+    <rect x="296.72" y="13" width="376.31" height="42" fill="#93c9bf"/><text x="484.88" y="41" text-anchor="middle">317</text>
+    <rect x="673.03" y="13" width="94.97" height="42" fill="#d7e0e7"/><text x="720.52" y="41" text-anchor="middle">80</text>
+  </g>
+  <g transform="translate(0 255)">
+    <text x="32" y="0">加实测代谢指标</text>
+    <rect x="32.00" y="13" width="411.92" height="42" fill="#17675e"/><text x="237.96" y="41" text-anchor="middle" class="light">347</text>
+    <rect x="443.92" y="13" width="288.46" height="42" fill="#93c9bf"/><text x="588.15" y="41" text-anchor="middle">243</text>
+    <rect x="732.39" y="13" width="35.61" height="42" fill="#d7e0e7"/><text x="750.19" y="41" text-anchor="middle">30</text>
+  </g>
+  <g transform="translate(0 344)">
+    <text x="32" y="0">加 SensorFM 预测</text>
+    <rect x="32.00" y="13" width="478.40" height="42" fill="#17675e"/><text x="271.20" y="41" text-anchor="middle" class="light">403</text>
+    <rect x="510.40" y="13" width="206.55" height="42" fill="#93c9bf"/><text x="613.68" y="41" text-anchor="middle">174</text>
+    <rect x="716.95" y="13" width="51.05" height="42" fill="#d7e0e7"/><text x="742.48" y="41" text-anchor="middle">43</text>
+  </g>
+</svg>
