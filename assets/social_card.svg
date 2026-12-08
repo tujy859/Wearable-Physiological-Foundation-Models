@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+  <title id="title">可穿戴生理信号基础模型</title>
+  <desc id="desc">整理可穿戴与临床生理信号基础模型的论文、代码、权重、数据集与专题综述。</desc>
+  <defs>
+    <radialGradient id="glow" cx="84%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#4A4FB0" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#4A4FB0" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#4A4FB0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5B61CE"/>
+      <stop offset="100%" stop-color="#3C4098"/>
+    </linearGradient>
+  </defs>
+  <style>
+    text { font-family: "SF Pro Text", "Inter", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif; }
+  </style>
+  <rect width="1200" height="630" fill="#F7F8FB"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- Decorative concentric arcs on the right -->
+  <g transform="translate(970 315)" fill="none" stroke="#4A4FB0" stroke-linecap="round">
+    <circle r="240" stroke-opacity="0.07" stroke-width="2"/>
+    <path d="M0 -180 A180 180 0 1 1 -156 -90" stroke-opacity="0.12" stroke-width="10"/>
+    <path d="M0 -112 A112 112 0 1 1 -109 27" stroke-opacity="0.18" stroke-width="10"/>
+    <circle r="24" fill="#4A4FB0" fill-opacity="0.12" stroke="none"/>
+  </g>
+
+  <!-- Brand mark -->
+  <g transform="translate(88 92)">
+    <rect width="72" height="72" rx="18" fill="url(#logoBg)"/>
+    <path d="M36 14.6 A21.4 21.4 0 1 1 17.4 25.3" fill="none" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="4.9" stroke-linecap="round"/>
+    <path d="M36 23.1 A12.9 12.9 0 1 1 23.4 39.2" fill="none" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="4.9" stroke-linecap="round"/>
+    <circle cx="36" cy="36" r="5.2" fill="#FFFFFF"/>
+  </g>
+
+  <text x="180" y="124" font-size="18" font-weight="600" fill="#4A4FB0" letter-spacing="0.06em">WEARABLE &amp; PHYSIOLOGICAL FM</text>
+  <text x="180" y="152" font-size="16" fill="#6B7183">开源研究索引与专题综述</text>
+
+  <!-- Main headline -->
+  <text x="88" y="274" font-size="60" font-weight="700" fill="#1A1D26" letter-spacing="-0.02em">可穿戴生理信号基础模型</text>
+  <text x="88" y="344" font-size="25" fill="#454B5E">从生理信号到健康表征：系统整理论文、代码、权重、</text>
+  <text x="88" y="382" font-size="25" fill="#454B5E">开放数据集与多时间尺度专题分析</text>
+
+  <!-- Modality & time-scale pills -->
+  <g transform="translate(88 456)" font-size="17" font-weight="500">
+    <rect x="0" y="0" width="144" height="44" rx="22" fill="#FFFFFF" stroke="#E6E8EF" stroke-width="1.5"/>
+    <circle cx="24" cy="22" r="5" fill="#C2416B"/>
+    <text x="40" y="28" fill="#1A1D26">原始波形</text>
+
+    <rect x="160" y="0" width="144" height="44" rx="22" fill="#FFFFFF" stroke="#E6E8EF" stroke-width="1.5"/>
+    <circle cx="184" cy="22" r="5" fill="#2F6FB5"/>
+    <text x="200" y="28" fill="#1A1D26">分钟特征</text>
+
+    <rect x="320" y="0" width="144" height="44" rx="22" fill="#FFFFFF" stroke="#E6E8EF" stroke-width="1.5"/>
+    <circle cx="344" cy="22" r="5" fill="#7A5AC8"/>
+    <text x="360" y="28" fill="#1A1D26">长期行为</text>
+
+    <rect x="480" y="0" width="166" height="44" rx="22" fill="#FFFFFF" stroke="#E6E8EF" stroke-width="1.5"/>
+    <circle cx="504" cy="22" r="5" fill="#4A4FB0"/>
+    <text x="520" y="28" fill="#1A1D26">评测与数据集</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="88" y1="546" x2="1112" y2="546" stroke="#E6E8EF" stroke-width="1.5"/>
+  <text x="88" y="584" font-size="16" fill="#8A90A2">github.com/tujy859/Wearable-Physiological-Foundation-Models</text>
+</svg>

@@ -2,42 +2,42 @@
   <title id="title">从入组到诊前查阅，75% 的分母是哪一组？</title>
   <desc id="desc">114 人入组，98 人完成对话和接诊，60 例有医生问卷，44 例在诊前查阅记录。其中 33 例的医生认为有帮助。</desc>
   <style>
-    text { font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; font-size:19px; fill:#233a43; font-variant-numeric:tabular-nums }
+    text { font-family:"SF Pro Text","Inter","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif; font-size:19px; fill:#1A1D26; font-variant-numeric:tabular-nums }
     .title { font-size:26px; font-weight:700 }
-    .note { font-size:16px; fill:#516673 }
-    .data { font-size:20px; font-weight:650 }
+    .note { font-size:16px; fill:#6B7183 }
+    .data { font-size:20px; font-weight:600 }
     .light { fill:#fff; font-weight:600 }
-    .accent { fill:#16695f; font-weight:650 }
+    .accent { fill:#4A4FB0; font-weight:600 }
   </style>
-  <rect width="800" height="450" rx="12" fill="#f7faf9"/>
+  <rect width="800" height="450" rx="14" fill="#F7F8FB"/>
   <text class="title" x="32" y="48">从入组到诊前查阅，75% 的分母是哪一组？</text>
   <text class="note" x="32" y="82">AMIE 门诊可行性研究　·　每一行都是上一行中的一部分</text>
   <g transform="translate(0 108)">
     <text x="32" y="23">患者入组</text>
-    <rect x="246" width="456" height="33" rx="4" fill="#9bacb9"/>
+    <rect x="246" width="456" height="33" rx="6" fill="#C4C9DB"/>
     <text class="data" x="714" y="24">114</text>
   </g>
   <g transform="translate(0 160)">
     <text x="32" y="23">完成对话和接诊</text>
-    <rect x="246" width="392" height="33" rx="4" fill="#9bacb9"/>
+    <rect x="246" width="392" height="33" rx="6" fill="#C4C9DB"/>
     <text class="data" x="650" y="24">98</text>
   </g>
   <g transform="translate(0 212)">
     <text x="32" y="23">医生提交问卷</text>
-    <rect x="246" width="240" height="33" rx="4" fill="#9bacb9"/>
+    <rect x="246" width="240" height="33" rx="6" fill="#C4C9DB"/>
     <text class="data" x="498" y="24">60</text>
   </g>
   <g transform="translate(0 264)">
     <text x="32" y="23">医生诊前看过记录</text>
-    <rect x="246" width="176" height="33" rx="4" fill="#4d8b83"/>
+    <rect x="246" width="176" height="33" rx="6" fill="#7D82C9"/>
     <text class="data" x="434" y="24">44</text>
   </g>
   <g transform="translate(0 316)">
     <text x="32" y="23">医生认为记录有帮助</text>
-    <rect x="246" width="132" height="33" rx="4" fill="#17675e"/>
+    <rect x="246" width="132" height="33" rx="6" fill="#4A4FB0"/>
     <text class="data" x="390" y="24">33</text>
   </g>
-  <path d="M32 375H768" stroke="#d2dfdc"/>
+  <path d="M32 375H768" stroke="#E6E8EF"/>
   <text x="32" y="414" class="accent">33 / 44 = 75%</text>
   <text x="199" y="414">在医生诊前看过记录的就诊中，四分之三得到肯定反馈。</text>
 </svg>
