@@ -82,7 +82,7 @@
 - 区分原始波形、派生特征与行为指标；人数、记录数、采样点数、传感器累计时长与实际预训练划分分别标注。
 - `code`、`weights` 与 `dataset` 分别填写实现、检查点和数据入口；论文公开不等于权重公开。官方需申请的检查点使用 `access: gated`，许可限制在专题说明。
 - 首页可用 `org_short`、`venue_short`、`modality_short` 提供有依据的简写。机构按分隔符换行，长刊名允许词间换行，机制与数据按行展示；不使用 CSS 强锁 GitHub 表格列宽。
-- 首页研究地图源文件为 `assets/taxonomy_overview.mmd`；运行 `python scripts/render_diagrams.py --only taxonomy` 同步生成 PNG/SVG，并在首页实际阅读宽度检查文字。
+- 品牌主标识为 `assets/brand_mark.svg`（同心时间环），社交预览卡为 `assets/social_card.svg` 及导出的 `assets/social_card.png`；新增专题文档时，同步在 `scripts/build_site.py` 的专题配置中指定分组与模态色点。
 - 请勿在 Git 仓库中提交模型权重文件（`.pth`、`.bin`、`.safetensors` 等）、原始数据集文件或论文 PDF 原件。
 - 论文插图请标注来源（如 `图源：PaPaGei 论文 Fig. 1（arXiv:2410.20542）`），单张图片控制在 500 KB 以内。
 
@@ -120,7 +120,7 @@ python -m http.server 8000 --directory _site --bind 127.0.0.1
 
 在浏览器打开 `http://127.0.0.1:8000`；也可直接打开本地 `_site/index.html`。页面不需要外部脚本、字体或网络接口即可搜索和阅读，公式在构建时转换为 MathML。构建依赖统一维护在 `scripts/requirements-site.txt`，GitHub Actions 使用同一份依赖清单。
 
-修改元数据、Markdown 正文或 `assets/catalog.html`、`assets/article.html` 后重新构建；更新地图后也需构建，以复制最新图片。提交前运行上述检查，并在浏览器检查正文表格、公式和手机宽度下的排版。不手动编辑 `_site/` 内的 HTML。
+修改元数据、Markdown 正文、`assets/catalog.html`、`assets/article.html` 或品牌静态资源后重新构建。提交前运行上述检查，并在浏览器检查正文表格、公式和手机宽度下的排版。不手动编辑 `_site/` 内的 HTML。
 
 ### GitHub Pages
 

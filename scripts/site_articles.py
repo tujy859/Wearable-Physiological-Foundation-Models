@@ -254,7 +254,7 @@ def build_articles(root: Path, output: Path, repository: str, branch: str, topic
             "CATALOG_URL": html.escape(catalog, quote=True), "CATALOG_LABEL": label,
             "DESCRIPTION": html.escape(article_description(body, title), quote=True),
             "CANONICAL_URL": html.escape(canonical_url(site_url, relative.with_suffix(".html")), quote=True),
-            "SOCIAL_IMAGE": html.escape(site_url + "assets/taxonomy_overview.png", quote=True),
+            "SOCIAL_IMAGE": html.escape(site_url + "assets/social_card.png", quote=True),
         }
         document = template
         for key, value in values.items():

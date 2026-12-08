@@ -162,7 +162,7 @@ def main() -> None:
         "UPDATED": esc(max((text(item.get("updated") or item.get("added")) for item in [*models, *datasets]), default="")),
         "REPOSITORY": url(REPOSITORY), "BLOB_BASE": url(BLOB_BASE),
         "CANONICAL_URL": esc(canonical_url(site_url, Path("index.html"))),
-        "SOCIAL_IMAGE": esc(site_url + "assets/taxonomy_overview.png"),
+        "SOCIAL_IMAGE": esc(site_url + "assets/social_card.png"),
     }
     document = (ROOT / "assets/catalog.html").read_text(encoding="utf-8")
     for key, value in substitutions.items():
@@ -172,7 +172,8 @@ def main() -> None:
     (OUTPUT / "assets").mkdir(parents=True, exist_ok=True)
     (OUTPUT / "index.html").write_text(document, encoding="utf-8", newline="\n")
     (OUTPUT / ".nojekyll").write_text("", encoding="utf-8")
-    shutil.copyfile(ROOT / "assets/taxonomy_overview.png", OUTPUT / "assets/taxonomy_overview.png")
+    shutil.copyfile(ROOT / "assets/social_card.png", OUTPUT / "assets/social_card.png")
+    shutil.copyfile(ROOT / "assets/brand_mark.svg", OUTPUT / "assets/brand_mark.svg")
     article_count = build_articles(ROOT, OUTPUT, REPOSITORY, BRANCH, TOPICS, site_url)
     write_sitemap(OUTPUT, site_url, [Path("index.html"), *(p.relative_to(ROOT).with_suffix(".html") for p in article_sources(ROOT))])
     print(f"Built _site/index.html: {len(models)} research entries, {len(datasets)} datasets.")

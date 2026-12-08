@@ -10,9 +10,12 @@
 >
 > 搜索模型与数据集，组合筛选条件，在网页中阅读完整专题。
 
-![可穿戴与生理基础模型：数据形态、表征学习与健康应用](assets/taxonomy_overview.png)
-
-从原始波形、分钟级特征到长期健康指标，按输入表示查找模型，再按任务阅读专题。
+| 输入表示 | 代表模型与基准 | 对应专题 |
+| :--- | :--- | :--- |
+| 原始采样 · 生理波形与测量序列（PPG / ECG / ACC / CGM / PSG / EEG） | [**PaPaGei**](docs/models/smartwatch_models.md#papagei) · [**LingSante-Pulse**](docs/models/smartwatch_models.md#lingsante-pulse) · [**ECGFounder**](docs/models/ecg_models.md#ecgfounder) · [**GluFormer**](docs/models/cgm_models.md#gluformer) · [**SleepFM**](docs/models/sleep_models.md#sleepfm) · [**LaBraM**](docs/models/eeg_models.md#labram) | [智能手表](docs/models/smartwatch_models.md) · [腕戴迁移](docs/models/wearable_transfer_models.md) · [心电](docs/models/ecg_models.md) · [连续血糖](docs/models/cgm_models.md) · [睡眠](docs/models/sleep_models.md) · [脑电](docs/models/eeg_models.md) |
+| 分钟聚合 · 多传感器派生特征（心率 / HRV / 皮温 / 体动） | [**LSM-1**](docs/models/longitudinal_wearable_models.md#lsm-1) · [**LSM-2**](docs/models/longitudinal_wearable_models.md#lsm-2) · [**SensorFM**](docs/models/longitudinal_wearable_models.md#sensorfm) · [**SensorLM**](docs/models/smartwatch_models.md#sensorlm) | [纵向可穿戴](docs/models/longitudinal_wearable_models.md) · [智能手表](docs/models/smartwatch_models.md) |
+| 小时与周级聚合 · 长期行为与健康指标（步数 / 步态 / 心肺适能） | [**WBM**](docs/models/longitudinal_wearable_models.md#wbm) · [**WavesFM**](docs/models/longitudinal_wearable_models.md#wavesfm) · [**SensorWM**](docs/models/longitudinal_wearable_models.md#sensorwm) | [纵向可穿戴](docs/models/longitudinal_wearable_models.md) |
+| 横向专题 · 健康推理、评测、数据集与对照基线 | [**WearableQA**](docs/models/health_reasoning_llms.md#wearableqa) · [**HEARTS**](docs/models/health_reasoning_llms.md#hearts) · [**GEM**](docs/models/health_reasoning_llms.md#gem) · [**OpenMHC**](docs/models/smartwatch_models.md#openmhc) · [**TimesFM**](docs/models/general_tsfm.md#timesfm) | [健康推理](docs/models/health_reasoning_llms.md) · [信号评测](docs/models/physiological_benchmarks.md) · [数据集](docs/datasets/wearable_datasets.md) · [通用时序](docs/models/general_tsfm.md) |
 
 ---
 

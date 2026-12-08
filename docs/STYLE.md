@@ -112,7 +112,7 @@ CommonMark 判断 `**` 能否闭合时会看两侧字符。加粗内容以标点
 - 图下一行写来源，格式为：`图源：PaPaGei 论文 Fig. 1（arXiv:xxxx.xxxxx）`。
 - 自绘的流程图或架构图用 Mermaid 编写并渲染成 PNG，源码和图片一起提交；原论文没有现成插图的概念算例或数据提炼图，也可使用精简清晰的矢量 SVG，但论文已有实验原图时不降级重绘。
 
-首页地图采用白底、中性灰和单一低饱和强调色。研究路线用卡片分区，卡片内用小模块区分模态与模型；辅助主题各占一块，不合并成长条文字。层级首先由留白、对齐、字号和边框表达，颜色用于少量强调。在约 900 px 的首页阅读宽度下检查正文，避免靠缩小字体容纳更多模型。
+网页与自绘示意图统一采用冷色中性灰阶（画布 `#F7F8FB`、纯白 `#FFFFFF`、正文 `#1A1D26`、辅助 `#6B7183`、边框 `#E6E8EF`）和单一低饱和靛蓝强调色（`#4A4FB0`）；专题卡片与侧栏用细小色点区分生理信号模态（PPG `#C2416B`、运动 `#C27A1E`、ECG `#D9485F`、CGM `#2F6FB5`、睡眠 `#3E7C8C`、EEG `#7A5AC8`），不做大面积彩色底块。网页交互图标使用内联 Lucide 线性 SVG（`stroke-width: 1.75`），避免混用不同字体的 Unicode 箭头字符。
 
 Mermaid 节点内的 HTML 样式使用 `rgb(...)` 指定颜色，避免十六进制颜色与分号被解析为实体；`classDef` 的颜色仍可用十六进制。
 
@@ -120,7 +120,7 @@ Mermaid 节点内的 HTML 样式使用 `rgb(...)` 指定颜色，避免十六进
 
 - 论文图片放在 `docs/figures/<model-id>/`，`<model-id>` 与 `data/models.yaml` 中的 `id` 一致。README 用的图放在 `assets/`。
 - 文件名用小写字母和短横线，例如 `overview.png`、`architecture.png`、`results-ptbxl.png`。
-- 论文裁图宽度不超过 1600 px，单张不超过 500 KB。首页地图按 1200 px 逻辑宽度导出 2x PNG，保留 SVG。线条图用 PNG，照片用 JPG。
+- 论文裁图宽度不超过 1600 px，单张不超过 500 KB。品牌主标识（`assets/brand_mark.svg`）与社交预览卡（`assets/social_card.svg` / `1200×630` PNG）放在 `assets/`。线条图用 PNG 或精简 SVG，照片用 JPG。
 - 用 `python scripts/figures.py crop ...` 从论文 PDF 裁图，脚本会自动缩放和压缩。论文 PDF 放在本地 `papers/` 目录，不提交。
 
 ## 四、模型小节模板

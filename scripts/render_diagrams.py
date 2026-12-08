@@ -1,26 +1,22 @@
 """使用本地 Mermaid CLI 和 Chromium 渲染 2x Retina 图。
 
-运行 python scripts/render_diagrams.py 渲染全部图。
-运行 python scripts/render_diagrams.py --only taxonomy 仅更新首页 PNG/SVG。
+运行 python scripts/render_diagrams.py 渲染全部文章架构图。
 可通过 PUPPETEER_EXECUTABLE_PATH 或 CHROME_PATH 指定浏览器。
 
 遵循学术简明、扁平化与高保真规范：
-- 首页采用中性灰阶与单一墨绿强调色，以嵌套卡片区分层级；
-- 统一样式：rx:10px, ry:10px, stroke-width:2px；
+- 采用冷色中性灰阶与低饱和靛蓝强调色；
+- 统一样式：rx:8px, ry:8px, stroke-width:1.5px；
 - 拒绝垂直过长布局，保持 4:3 至 16:9 对称宽幅。
 """
 
 from __future__ import annotations
 
-import argparse
 import json
 import os
-import re
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 FONT_FAMILY = "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
@@ -107,151 +103,7 @@ def render_mermaid_string(source: str, destination: str, scale: int = 2) -> Path
     return output
 
 
-def normalize_taxonomy_layout(svg: str) -> str:
-    """Keep Mermaid labels/topology, then place its nodes on a compact 16:9 grid.
-
-    Dagre inserts large, version-dependent gaps between nested subgraphs. This
-    small post-layout pass fixes the publication canvas without shrinking text.
-    The source remains assets/taxonomy_overview.mmd; unexpected topology fails
-    explicitly instead of silently placing a new node in the wrong category.
-    """
-    namespace = "http://www.w3.org/2000/svg"
-    ET.register_namespace("", namespace)
-    ET.register_namespace("html", "http://www.w3.org/1999/xhtml")
-    root = ET.fromstring(svg)
-    q = lambda tag: f"{{{namespace}}}{tag}"
-    # Sizes include Mermaid's horizontal (40px) and vertical (20px) padding.
-    boxes = {
-        "A1": (160, 185, 280, 190), "M1": (593, 185, 530, 190),
-        "A2": (160, 353, 280, 114), "M2": (593, 353, 530, 114),
-        "A3": (160, 483, 280, 114), "M3": (593, 483, 530, 114),
-        "T": (1040, 315, 280, 450),
-        "F1": (210, 622, 380, 84),
-        "F2": (600, 622, 376, 84),
-        "F3": (990, 622, 380, 84),
-    }
-    positions = {name: box[:2] for name, box in boxes.items()}
-    found = set()
-    for element in root.iter(q("g")):
-        if "node" in element.get("class", "").split():
-            match = re.search(r"-flowchart-(.+)-\d+$", element.get("id", ""))
-            if not match or match.group(1) not in boxes:
-                raise RuntimeError(f"Unexpected taxonomy node: {element.get('id')}")
-            name = match.group(1)
-            rectangle = element.find(q("rect"))
-            x, y, width, height = boxes[name]
-            actual = None if rectangle is None else (
-                float(rectangle.get("width", "0")), float(rectangle.get("height", "0"))
-            )
-            if actual != (width, height):
-                raise RuntimeError(f"Update the fixed taxonomy grid for resized node {name}: {actual} != {(width, height)}")
-            element.set("transform", f"translate({x}, {y})")
-            found.add(name)
-    if found != set(positions):
-        raise RuntimeError(f"Unexpected taxonomy nodes: {sorted(found)}")
-    expected_edges = {(f"A{i}", f"M{i}") for i in range(1, 4)} | {
-        (f"M{i}", "T") for i in range(1, 4)
-    }
-    found_edges = set()
-    for path in root.iter(q("path")):
-        match = re.search(r"L_([AM][123])_([AM][123]|T)_\d+$", path.get("id", ""))
-        if match:
-            source, target = match.groups()
-            found_edges.add((source, target))
-            y = positions[source][1]
-            start, end = (300, 324) if source.startswith("A") else (858, 896)
-            if source.startswith("A"):
-                path.set("d", f"M{start},{y} L{end},{y}")
-            else:
-                # All routes feed the task group, not its individually aligned cards.
-                path.set("d", f"M{start},{y} H880 V315 H{end}")
-            path.attrib.pop("data-points", None)
-    if found_edges != expected_edges:
-        raise RuntimeError(f"Unexpected taxonomy edges: {sorted(found_edges)}")
-    # Transparent Mermaid clusters retain their semantic labels, aligned here.
-    for parent in root.iter():
-        for child in list(parent):
-            if "clusters" in child.get("class", "").split():
-                parent.remove(child)
-    for element in root.iter(q("text")):
-        if element.get("class") == "flowchartTitleText":
-            element.set("x", "600")
-            element.set("y", "31")
-    for x, label in ((160, "01　输入表示"), (593, "02　代表模型"), (1040, "03　下游能力")):
-        heading = ET.SubElement(root, q("text"), {
-            "x": str(x), "y": "65", "text-anchor": "middle",
-            "font-size": "20", "font-weight": "700", "fill": "#0F766E",
-        })
-        heading.text = label
-    heading = ET.SubElement(root, q("text"), {
-        "x": "20", "y": "566", "font-size": "18", "font-weight": "700", "fill": "#64748B",
-    })
-    heading.text = "横向专题"
-    root.set("viewBox", "0 0 1200 675")
-    root.set("style", "max-width:1200px; background-color:white;")
-    root.set("width", "1200")
-    root.set("height", "675")
-    result = ET.tostring(root, encoding="unicode")
-    # HTML parsers do not interpret prefixed XHTML tag names inside foreignObject.
-    result = result.replace(' xmlns:html="http://www.w3.org/1999/xhtml"', "")
-    result = result.replace("<html:", "<").replace("</html:", "</")
-    return re.sub(
-        r"(<foreignObject\b[^>]*>)<div\b",
-        r'\1<div xmlns="http://www.w3.org/1999/xhtml"', result,
-    )
-
-
-def render_taxonomy() -> None:
-    """Render a readable 1200 × 675 overview and export its 2x PNG."""
-    svg_path = render_mermaid_string(mmd_taxonomy, "assets/taxonomy_overview.svg")
-    svg = normalize_taxonomy_layout(svg_path.read_text(encoding="utf-8"))
-    svg_path.write_text(svg, encoding="utf-8")
-
-    cli = Path(shutil.which("mmdc"))
-    package = cli.parent / "node_modules/@mermaid-js/mermaid-cli/node_modules/puppeteer"
-    if not package.is_dir():
-        npm = shutil.which("npm")
-        if not npm:
-            raise RuntimeError("npm is required to locate Mermaid CLI's Puppeteer dependency.")
-        global_modules = subprocess.check_output([npm, "root", "-g"], text=True, shell=os.name == "nt").strip()
-        package = Path(global_modules) / "@mermaid-js/mermaid-cli/node_modules/puppeteer"
-    script = r"""
-const fs = require('node:fs');
-const puppeteer = require(process.argv[2]);
-(async () => {
-    const options = JSON.parse(process.argv[3]);
-    const browser = await puppeteer.launch(options);
-    try {
-        const page = await browser.newPage();
-        await page.setViewport({ width: Number(process.argv[6]), height: Number(process.argv[7]), deviceScaleFactor: 2 });
-        const svg = fs.readFileSync(process.argv[4], 'utf8');
-        await page.setContent('<html><body style="margin:0;background:white">' + svg + '</body></html>');
-        await page.evaluate(() => document.fonts.ready);
-        await page.$eval('svg', element => { element.style.maxWidth = 'none'; element.style.width = '100%'; });
-        await page.screenshot({ path: process.argv[5], fullPage: true });
-    } finally {
-        await browser.close();
-    }
-})();
-"""
-    with tempfile.TemporaryDirectory(prefix=".mermaid-", dir=svg_path.parent) as directory:
-        work = Path(directory)
-        script_path = work / "rasterize.cjs"
-        script_path.write_text(script, encoding="utf-8")
-        environment = os.environ.copy()
-        environment.update({"TEMP": str(work), "TMP": str(work)})
-        subprocess.run([
-            shutil.which("node"), str(script_path), str(package), json.dumps(browser_options(work)),
-            str(svg_path), str(svg_path.with_suffix(".png")), "1200", "675",
-        ], check=True, env=environment)
-    print("Rendered", svg_path.with_suffix(".png"))
-    print("Rendered", svg_path)
-
-
-# 1. 首页研究地图。声明式源文件与 PNG/SVG 一起维护。
-mmd_taxonomy = (ROOT / "assets/taxonomy_overview.mmd").read_text(encoding="utf-8")
-
-# 2. 博客 2 图 10：端云分层协同的时序-语言健康 Agent 架构 (blogs/images/edge_cloud_health_agent.png)
+# 1. 博客 2 图 10：端云分层协同的时序-语言健康 Agent 架构 (blogs/images/edge_cloud_health_agent.png)
 mmd_edge_cloud = """flowchart TB
     classDef cloudBrain fill:#F8FAFC,stroke:#334155,stroke-width:1.5px,rx:8px,ry:8px;
     classDef edgeSensor fill:#FFFFFF,stroke:#475569,stroke-width:1.5px,rx:8px,ry:8px;
@@ -304,14 +156,9 @@ mmd_hierarchical = """flowchart TB
 """
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--only", choices=["taxonomy"], help="Only render the README overview.")
-    args = parser.parse_args()
-    render_taxonomy()
-    if args.only != "taxonomy":
-        for source, destination in (
-            (mmd_edge_cloud, "blogs/images/edge_cloud_health_agent.png"),
-            (mmd_risq, "docs/figures/risq/multimodal_coexistence.png"),
-            (mmd_hierarchical, "docs/figures/health_reasoning/hierarchical_ai_stack.png"),
-        ):
-            print("Rendered", render_mermaid_string(source, destination))
+    for source, destination in (
+        (mmd_edge_cloud, "blogs/images/edge_cloud_health_agent.png"),
+        (mmd_risq, "docs/figures/risq/multimodal_coexistence.png"),
+        (mmd_hierarchical, "docs/figures/health_reasoning/hierarchical_ai_stack.png"),
+    ):
+        print("Rendered", render_mermaid_string(source, destination))
