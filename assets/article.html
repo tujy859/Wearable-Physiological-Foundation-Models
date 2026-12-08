@@ -41,6 +41,9 @@
     .article :is(h1,h2,h3,h4,h5,h6,[id]) { scroll-margin-top:24px; }
     .article :is(h2,h3):target { background:#edf4f1; border-radius:5px; }
     .article p { margin:16px 0; }
+    .article p > small { color:var(--muted); font-size:13px; }
+    .article p:has(> small:only-child) { margin:24px 0 12px; color:var(--muted); font-size:13px; }
+    .article time { font-variant-numeric:tabular-nums; }
     .article li { margin:6px 0; }
     .article ul,.article ol { padding-left:1.6em; }
     .article img { display:block; max-width:100%; height:auto; margin:22px auto; border-radius:6px; cursor:zoom-in; transition:transform .2s cubic-bezier(0.22, 1, 0.36, 1); }

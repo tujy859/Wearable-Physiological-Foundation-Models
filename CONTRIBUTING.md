@@ -17,7 +17,7 @@
 | `scripts/` | 索引生成、网页构建、绘图与文档检查工具，不存放研究正文 |
 | `.github/workflows/` | GitHub Actions 配置；`pages.yml` 在 PR 中检查内容一致性，在推送至 `main` 后检查并发布网页，也支持手动触发 |
 | `_site/` | 索引首页、站内文章及引用图片的构建产物；不纳入 Git，由现有元数据、Markdown 与模板生成，不作为研究内容维护位置 |
-| `blogs/` | 面向对外阅读的完整技术文章，注明资料截止日期，并链接持续更新的专题 |
+| `blogs/` | 面向对外阅读的完整技术长文；按[技术博客结构与时间标注](docs/STYLE.md#六技术博客结构与时间标注)统一导读、目录、图注、参考文献与文末收录/修订日期，并链接持续更新的专题 |
 | `CONTRIBUTING.md` | 维护收录标准、贡献流程、目录职责与资料维护规则 |
 | `docs/STYLE.md` | 维护写作、排版、图表及引用格式，不另存一套收录或目录规则 |
 | `AGENTS.md` | 约束 Agent 的项目操作，并引用上述具体规范 |
@@ -25,7 +25,7 @@
 
 跨模态综述、方法原理和评测协议可以形成 `docs/models/` 中的主题文档。先在相关专题内补充小节；只有内容形成独立阅读问题时再拆分文件。模型与基准保留一个主要分析位置，其他专题用简要说明和链接引用，避免多份结论逐渐不一致。
 
-`docs/figures/sensorwm/` 按上述模型配图约定存放 SensorWM 原论文架构裁图，供纵向可穿戴模型专题阅读；模型 ID 子目录用于隔离不同论文的同名图片。其入口为[SensorWM 小节](docs/models/longitudinal_wearable_models.md#sensorwm)，图源与裁剪范围随正文维护、随论文版本核查；全仓通用图仍放在 `assets/`，原论文 PDF 留在不纳入 Git 的 `papers/`。
+`docs/figures/sensorwm/` 按上述模型配图约定存放 SensorWM 原论文裁图（架构、预测精度、反事实计划与教练评测），供纵向可穿戴模型专题与技术长文复用；模型 ID 子目录用于隔离不同论文的同名图片。其入口为[SensorWM 小节](docs/models/longitudinal_wearable_models.md#sensorwm)，图源与裁剪范围随正文维护、随论文版本核查；全仓通用图仍放在 `assets/`，原论文 PDF 留在不纳入 Git 的 `papers/`。
 
 `docs/figures/cuffless-bp-review/` 存放腕戴专题[无袖带血压估计](docs/models/smartwatch_models.md#无袖带血压估计)使用的论文原图。该目录按综述条目 ID 归档，图源和许可随专题维护，`assets/` 用于全仓通用图片。
 

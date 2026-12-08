@@ -122,11 +122,19 @@ def check_site(output: Path) -> tuple[int, int, int]:
 
 def check_renderer() -> None:
     """Small regression fixture for the source syntax used by this collection."""
-    source = '# Example\n\n## Apple PPG / ECG\n\n## 重复\n\n## 重复\n\n<a id="alias"></a>\n\nInline $x_1$ and literal `$x$` plus escaped \\$5.\n\n| A | B |\n|---|---|\n| $x^2$ | line<br>two |\n\n1. Formula:\n\n   $$\n   x^2 = 4\n   $$\n'
+    source = (
+        '# Example\n\n---\n\n## 目录\n\n- [Apple PPG / ECG](#apple-ppg--ecg)\n\n---\n\n'
+        '## Apple PPG / ECG\n\n## 重复\n\n## 重复\n\n<a id="alias"></a>\n\n'
+        'Inline $x_1$ and literal `$x$` plus escaped \\$5.\n\n'
+        '| A | B |\n|---|---|\n| $x^2$ | line<br>two |\n\n'
+        '1. Formula:\n\n   $$\n   x^2 = 4\n   $$\n'
+    )
     body, toc, title = render_markdown(source)
     page = Page(body)
     assert title == "Example"
     assert {"apple-ppg--ecg", "重复", "重复-1", "alias"} <= set(page.ids)
+    assert "目录" not in page.ids and "目录" not in toc, "Inline TOC heading must be stripped from web pages"
+    assert body.count("<hr") == 1, "Adjacent horizontal rules around inline TOC should collapse to one"
     assert page.math == 3, "Inline, table and nested display math must render"
     assert '<code>$x$</code>' in body and "$5" in body, "Code/currency must remain literal"
     assert "<br>" in body and "<table>" in body and 'href="#apple-ppg--ecg"' in toc

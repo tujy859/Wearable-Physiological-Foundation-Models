@@ -51,10 +51,62 @@ def heading_text(token) -> str:
     ))
 
 
+def _is_anchor_toc_list(tokens: list, start: int, end: int) -> bool:
+    """Confirm a list under '## 目录' contains only in-page anchor links."""
+    links = 0
+    for token in tokens[start:end + 1]:
+        if token.type != "inline" or not token.children:
+            continue
+        for child in token.children:
+            if child.type == "link_open":
+                href = child.attrGet("href") or ""
+                if not href.startswith("#"):
+                    return False
+                links += 1
+    return links > 0
+
+
+def strip_inline_toc(tokens: list) -> list:
+    """Drop redundant in-body '## 目录' lists; web pages already render a sticky sidebar TOC."""
+    result: list = []
+    i = 0
+    n = len(tokens)
+    while i < n:
+        token = tokens[i]
+        if (
+            token.type == "heading_open"
+            and token.tag == "h2"
+            and i + 3 < n
+            and heading_text(tokens[i + 1]).strip() == "目录"
+            and tokens[i + 2].type == "heading_close"
+            and tokens[i + 3].type in {"bullet_list_open", "ordered_list_open"}
+        ):
+            list_open = tokens[i + 3].type
+            list_close = list_open.replace("_open", "_close")
+            depth = 0
+            j = i + 3
+            while j < n:
+                if tokens[j].type == list_open:
+                    depth += 1
+                elif tokens[j].type == list_close:
+                    depth -= 1
+                    if depth == 0:
+                        break
+                j += 1
+            if j < n and _is_anchor_toc_list(tokens, i + 3, j):
+                has_prev_hr = bool(result) and result[-1].type == "hr"
+                has_next_hr = (j + 1 < n) and tokens[j + 1].type == "hr"
+                i = j + 2 if (has_prev_hr and has_next_hr) else j + 1
+                continue
+        result.append(token)
+        i += 1
+    return result
+
+
 def render_markdown(source: str) -> tuple[str, str, str]:
     """Return HTML, a heading TOC, and title with GitHub-compatible anchors."""
     parser = markdown_parser()
-    tokens = parser.parse(source)
+    tokens = strip_inline_toc(parser.parse(source))
     used: set[str] = set(re.findall(r'<a\s[^>]*\bid=["\']([^"\']+)', source))
     headings = []
     title = ""
